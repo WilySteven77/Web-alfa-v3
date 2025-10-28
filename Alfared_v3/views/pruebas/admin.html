@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administrador</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap");
+
+        :root {
+            --yellow: #3137fd;
+            --black: #111;
+            --white: #ffffff;
+            --light-color: #666;
+            --light-bg: #eee;
+            --box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+            --border: 0.1rem solid rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            border: none;
+            text-decoration: none;
+        }
+
+        html {
+            font-size: 62.5%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            scroll-padding-top: 7rem;
+        }
+
+        html::-webkit-scrollbar {
+            width: 1rem;
+        }
+
+        html::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        html::-webkit-scrollbar-thumb {
+            background: var(--yellow);
+        }
+
+        body {
+            background: var(--light-bg);
+            min-height: 100vh;
+        }
+
+        /* Header similar al original */
+        .admin-header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            background: var(--white);
+            border-bottom: var(--border);
+        }
+
+        .admin-header .logo {
+            font-size: 2.5rem;
+            color: var(--black);
+            text-transform: capitalize;
+        }
+
+        .admin-header .logo span {
+            color: var(--yellow);
+        }
+
+        .admin-header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .admin-header .user-welcome {
+            font-size: 1.6rem;
+            color: var(--light-color);
+        }
+
+        .admin-header .logout-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--black);
+            color: var(--white);
+            cursor: pointer;
+            font-size: 1.4rem;
+            text-transform: capitalize;
+            transition: 0.2s linear;
+        }
+
+        .admin-header .logout-btn:hover {
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        /* Main content */
+        .admin-main {
+            padding: 5rem 10%;
+        }
+
+        /* Heading estilo original */
+        .heading {
+            margin-bottom: 3rem;
+            font-size: 3rem;
+            color: var(--black);
+            text-transform: capitalize;
+            padding-left: 1rem;
+            border-left: 1rem solid var(--yellow);
+        }
+
+        /* Stats cards usando grid como en el proyecto */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--white);
+            box-shadow: var(--box-shadow);
+            border: var(--border);
+            transition: 0.2s linear;
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-0.5rem);
+        }
+
+        .stat-card .icon {
+            height: 7rem;
+            width: 7rem;
+            line-height: 7rem;
+            font-size: 3rem;
+            background: var(--yellow);
+            color: var(--white);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+        }
+
+        .stat-card h3 {
+            font-size: 4rem;
+            color: var(--black);
+            text-transform: capitalize;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card p {
+            font-size: 1.5rem;
+            color: var(--light-color);
+            line-height: 2;
+        }
+
+        /* Secciones del admin */
+        .admin-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+
+        .admin-section {
+            background: var(--white);
+            padding: 3rem;
+            box-shadow: var(--box-shadow);
+            border: var(--border);
+            border-left: 0.5rem solid var(--yellow);
+        }
+
+        .admin-section h3 {
+            font-size: 2rem;
+            color: var(--black);
+            text-transform: capitalize;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-section .section-icon {
+            height: 4rem;
+            width: 4rem;
+            line-height: 4rem;
+            font-size: 2rem;
+            background: var(--light-bg);
+            color: var(--black);
+            text-align: center;
+            border-radius: 50%;
+        }
+
+        .admin-menu {
+            list-style: none;
+        }
+
+        .admin-menu li {
+            padding: 1.5rem 0;
+            border-bottom: 0.1rem solid var(--light-bg);
+            color: var(--light-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s linear;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-menu li:last-child {
+            border-bottom: none;
+        }
+
+        .admin-menu li:hover {
+            color: var(--yellow);
+            padding-left: 1rem;
+        }
+
+        .admin-menu li::before {
+            content: "→";
+            opacity: 0;
+            transition: 0.2s linear;
+        }
+
+        .admin-menu li:hover::before {
+            opacity: 1;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background: var(--white);
+            padding: 3rem;
+            box-shadow: var(--box-shadow);
+            border: var(--border);
+            margin-bottom: 5rem;
+        }
+
+        .quick-actions .heading {
+            text-align: center;
+            border: none;
+            padding: 0;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+            gap: 2rem;
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 1.5rem 2rem;
+            background: var(--black);
+            color: var(--white);
+            cursor: pointer;
+            font-size: 1.5rem;
+            text-transform: capitalize;
+            transition: 0.2s linear;
+            text-align: center;
+        }
+
+        .action-btn:hover {
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        /* Activity Feed */
+        .activity-feed {
+            background: var(--white);
+            padding: 3rem;
+            box-shadow: var(--box-shadow);
+            border: var(--border);
+        }
+
+        .activity-item {
+            padding: 2rem 0;
+            border-bottom: 0.1rem solid var(--light-bg);
+            font-size: 1.4rem;
+            color: var(--light-color);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-item strong {
+            color: var(--black);
+        }
+
+        .activity-time {
+            font-size: 1.2rem;
+            color: var(--light-color);
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        /* Media Queries del proyecto original */
+        @media (max-width: 1200px) {
+            .admin-header {
+                padding: 1.5rem 2rem;
+            }
+            .admin-main {
+                padding: 3rem 5%;
+            }
+        }
+
+        @media (max-width: 991px) {
+            html {
+                font-size: 55%;
+            }
+            .admin-main {
+                padding: 3rem 2rem;
+            }
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+            }
+            .admin-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            html {
+                font-size: 50%;
+            }
+        }
+
+        /* Efectos adicionales manteniendo el estilo */
+        .stat-card.usuarios {
+            border-left: 0.5rem solid #3137fd;
+        }
+
+        .stat-card.sesiones {
+            border-left: 0.5rem solid #28a745;
+        }
+
+        .stat-card.nuevos {
+            border-left: 0.5rem solid #17a2b8;
+        }
+
+        .stat-card.alertas {
+            border-left: 0.5rem solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header del Admin manteniendo estilo original -->
+    <header class="admin-header">
+        <div class="logo">
+            panel <span>admin</span>
+        </div>
+        <div class="user-info">
+            <div class="user-welcome">Bienvenido, Administrador</div>
+            <button class="logout-btn" onclick="logout()">cerrar sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Dashboard Stats -->
+        <h2 class="heading">estadísticas del sistema</h2>
+        
+        <div class="stats-container">
+            <div class="stat-card usuarios" onclick="showSection('users')">
+                <div class="icon">👥</div>
+                <h3>156</h3>
+                <p>usuarios totales</p>
+            </div>
+            
+            <div class="stat-card sesiones" onclick="showSection('sessions')">
+                <div class="icon">🟢</div>
+                <h3>89</h3>
+                <p>sesiones activas</p>
+            </div>
+            
+            <div class="stat-card nuevos" onclick="showSection('new-users')">
+                <div class="icon">✨</div>
+                <h3>23</h3>
+                <p>nuevos hoy</p>
+            </div>
+            
+            <div class="stat-card alertas" onclick="showSection('alerts')">
+                <div class="icon">⚠️</div>
+                <h3>12</h3>
+                <p>alertas pendientes</p>
+            </div>
+        </div>
+
+        <!-- Admin Sections -->
+        <h2 class="heading">gestión del sistema</h2>
+        
+        <div class="admin-sections">
+            <div class="admin-section">
+                <h3>
+                    <div class="section-icon">👥</div>
+                    gestión de usuarios
+                </h3>
+                <ul class="admin-menu">
+                    <li onclick="showSection('all-users')">ver todos los usuarios</li>
+                    <li onclick="showSection('create-user')">crear nuevo usuario</li>
+                    <li onclick="showSection('permissions')">editar permisos</li>
+                    <li onclick="showSection('delete-user')">eliminar usuarios</li>
+                    <li onclick="showSection('export-users')">exportar datos</li>
+                </ul>
+            </div>
+
+            <div class="admin-section">
+                <h3>
+                    <div class="section-icon">⚙️</div>
+                    configuración
+                </h3>
+                <ul class="admin-menu">
+                    <li onclick="showSection('general-config')">configuración general</li>
+                    <li onclick="showSection('security')">políticas de seguridad</li>
+                    <li onclick="showSection('backup')">respaldo de datos</li>
+                    <li onclick="showSection('system-logs')">logs del sistema</li>
+                    <li onclick="showSection('updates')">actualizaciones</li>
+                </ul>
+            </div>
+
+            <div class="admin-section">
+                <h3>
+                    <div class="section-icon">📊</div>
+                    reportes y análisis
+                </h3>
+                <ul class="admin-menu">
+                    <li onclick="showSection('usage-stats')">estadísticas de uso</li>
+                    <li onclick="showSection('monthly-reports')">reportes mensuales</li>
+                    <li onclick="showSection('performance')">análisis de rendimiento</li>
+                    <li onclick="showSection('user-metrics')">métricas de usuarios</li>
+                    <li onclick="showSection('charts')">gráficos y tablas</li>
+                </ul>
+            </div>
+
+            <div class="admin-section">
+                <h3>
+                    <div class="section-icon">🔧</div>
+                    herramientas
+                </h3>
+                <ul class="admin-menu">
+                    <li onclick="showSection('system-monitor')">monitor de sistema</li>
+                    <li onclick="showSection('file-cleanup')">limpieza de archivos</li>
+                    <li onclick="showSection('db-optimize')">optimización BD</li>
+                    <li onclick="showSection('debug-tools')">herramientas de debug</li>
+                    <li onclick="showSection('maintenance')">mantenimiento</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h2 class="heading">acciones rápidas</h2>
+            <div class="action-buttons">
+                <button class="action-btn" onclick="quickAction('backup')">💾 crear backup</button>
+                <button class="action-btn" onclick="quickAction('clear-cache')">🗑️ limpiar caché</button>
+                <button class="action-btn" onclick="quickAction('send-notification')">📢 enviar notificación</button>
+                <button class="action-btn" onclick="quickAction('system-check')">🔍 chequeo sistema</button>
+                <button class="action-btn" onclick="quickAction('generate-report')">📊 generar reporte</button>
+                <button class="action-btn" onclick="quickAction('user-audit')">👤 auditoría usuarios</button>
+            </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="activity-feed">
+            <h2 class="heading">actividad reciente</h2>
+            <div class="activity-item">
+                <strong>admin</strong> creó un backup completo del sistema
+                <div class="activity-time">hace 5 minutos</div>
+            </div>
+            <div class="activity-item">
+                <strong>sistema</strong> ejecutó limpieza automática de logs temporales
+                <div class="activity-time">hace 15 minutos</div>
+            </div>
+            <div class="activity-item">
+                <strong>juan.perez</strong> inició sesión desde nueva ubicación
+                <div class="activity-time">hace 23 minutos</div>
+            </div>
+            <div class="activity-item">
+                <strong>sistema</strong> completó actualización de seguridad v2.1.3
+                <div class="activity-time">hace 1 hora</div>
+            </div>
+            <div class="activity-item">
+                <strong>maria.lopez</strong> modificó permisos de usuario
+                <div class="activity-time">hace 2 horas</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Función para mostrar diferentes secciones
+        function showSection(section) {
+            console.log(`Navegando a sección: ${section}`);
+            
+            // Aquí puedes expandir la lógica para cada sección
+            const sectionMessages = {
+                'users': 'Cargando lista completa de usuarios...',
+                'sessions': 'Mostrando sesiones activas...',
+                'new-users': 'Usuarios registrados hoy...',
+                'alerts': 'Mostrando alertas pendientes...',
+                'all-users': 'Cargando gestión de usuarios...',
+                'create-user': 'Abriendo formulario de nuevo usuario...',
+                'permissions': 'Editor de permisos de usuario...',
+                'delete-user': 'Panel de eliminación de usuarios...',
+                'export-users': 'Preparando exportación de datos...',
+                'general-config': 'Configuración general del sistema...',
+                'security': 'Políticas de seguridad...',
+                'backup': 'Sistema de respaldos...',
+                'system-logs': 'Visualizador de logs...',
+                'updates': 'Centro de actualizaciones...',
+                'usage-stats': 'Estadísticas de uso detalladas...',
+                'monthly-reports': 'Reportes del mes actual...',
+                'performance': 'Análisis de rendimiento del sistema...',
+                'user-metrics': 'Métricas detalladas de usuarios...',
+                'charts': 'Gráficos y visualizaciones...',
+                'system-monitor': 'Monitor en tiempo real...',
+                'file-cleanup': 'Herramientas de limpieza...',
+                'db-optimize': 'Optimizador de base de datos...',
+                'debug-tools': 'Kit de herramientas de debug...',
+                'maintenance': 'Panel de mantenimiento...'
+            };
+            
+            const message = sectionMessages[section] || `Función para ${section} en desarrollo...`;
+            alert(message);
+            
+            // Aquí puedes agregar navegación real, cambiar contenido, etc.
+        }
+
+        // Función para acciones rápidas
+        function quickAction(action) {
+            console.log(`Ejecutando acción: ${action}`);
+            
+            const actionMessages = {
+                'backup': '¿Crear backup completo del sistema?',
+                'clear-cache': '¿Limpiar todo el caché del sistema?',
+                'send-notification': 'Abriendo editor de notificaciones...',
+                'system-check': 'Ejecutando chequeo completo del sistema...',
+                'generate-report': 'Generando reporte mensual completo...',
+                'user-audit': 'Iniciando auditoría de usuarios...'
+            };
+            
+            const message = actionMessages[action];
+            
+            if (action === 'backup' || action === 'clear-cache') {
+                if (confirm(message)) {
+                    alert(`${action === 'backup' ? 'Backup iniciado' : 'Caché limpiado'} exitosamente.`);
+                }
+            } else {
+                alert(message);
+            }
+        }
+
+        // Función para cerrar sesión
+        function logout() {
+            if (confirm('¿Estás seguro que quieres cerrar sesión?')) {
+                alert('Cerrando sesión...');
+                // Aquí rediriges a tu página de login
+                // window.location.href = 'index.html';
+            }
+        }
+
+        // Simulación de actualizaciones en tiempo real
+        setInterval(function() {
+            console.log('Actualizando estadísticas del dashboard...');
+            // Aquí puedes hacer llamadas AJAX para actualizar datos
+        }, 30000);
+
+        // Agregar alguna interactividad adicional
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Panel de administración cargado correctamente');
+            
+            // Efecto de hover para las tarjetas de estadísticas
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-0.5rem) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+    <script src="../../controllers/pruebas/admin.js"></script>
+</body>
+</html>

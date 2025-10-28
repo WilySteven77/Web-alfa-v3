@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Contable - AlfaRed</title>
+    <link rel="icon" href="../assets/imagesN/Logo.jpg" type="image/png">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/contador.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="accounting-container">
+        <!-- Header -->
+        <div class="accounting-header">
+            <h1><span class="logo">Alfa</span>Red - Sistema Contable</h1>
+            <p style="font-size: 1.6rem; color: var(--light-color);">Gestión Integral de Procesos Contables</p>
+            
+            <!-- Navegación -->
+            <div class="accounting-nav">
+                <button class="nav-btn active" onclick="showSection('transactions')">
+                    <i class="fas fa-exchange-alt"></i> Transacciones
+                </button>
+                <button class="nav-btn" onclick="showSection('income')">
+                    <i class="fas fa-arrow-up"></i> Ingresos
+                </button>
+                <button class="nav-btn" onclick="showSection('expenses')">
+                    <i class="fas fa-arrow-down"></i> Gastos
+                </button>
+                <button class="nav-btn" onclick="showSection('reports')">
+                    <i class="fas fa-chart-bar"></i> Reportes
+                </button>
+                <button class="nav-btn" onclick="showSection('closing')">
+                    <i class="fas fa-lock"></i> Cierres
+                </button>
+            </div>
+        </div>
+
+        <!-- Sección: Gestión de Transacciones -->
+        <div id="transactions" class="section active">
+            <h2><i class="fas fa-exchange-alt"></i> Gestión de Transacciones</h2>
+            
+            <div class="workflow-step">
+                <h4>Registro y Procesamiento de Transacciones</h4>
+                <p>Gestión completa del ciclo de vida de las transacciones contables</p>
+            </div>
+
+            <form id="transactionForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="transactionId">ID de Transacción:</label>
+                        <input type="text" id="transactionId" name="transactionId" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="transactionType">Tipo de Transacción:</label>
+                        <select id="transactionType" name="transactionType" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="ingreso">Ingreso</option>
+                            <option value="gasto">Gasto</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="transactionAmount">Monto:</label>
+                        <input type="number" id="transactionAmount" name="transactionAmount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="transactionDate">Fecha:</label>
+                        <input type="date" id="transactionDate" name="transactionDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="transactionDescription">Descripción:</label>
+                    <textarea id="transactionDescription" name="transactionDescription" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-save"></i> Registrar Transacción
+                </button>
+            </form>
+
+            <!-- Tabla de Transacciones -->
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tipo</th>
+                        <th>Monto</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionsTable">
+                    <!-- Las transacciones se cargarán dinámicamente -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Sección: Ingresos -->
+        <div id="income" class="section">
+            <h2><i class="fas fa-arrow-up"></i> Gestión de Ingresos</h2>
+            
+            <!-- Resumen de Ingresos -->
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <h3>Pagos de Instalación</h3>
+                    <div class="amount" id="installationTotal">$0</div>
+                    <div class="label">Total del período</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Mensualidades</h3>
+                    <div class="amount" id="monthlyTotal">$0</div>
+                    <div class="label">Total del período</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Ingresos</h3>
+                    <div class="amount" id="totalIncome">$0</div>
+                    <div class="label">Suma total</div>
+                </div>
+            </div>
+
+            <!-- Pagos de Instalación -->
+            <div class="workflow-step">
+                <h4>Pagos de Instalación</h4>
+                <p>Registro de ingresos por servicios de instalación</p>
+            </div>
+
+            <form id="installationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="installationNumber">Número de Instalación:</label>
+                        <input type="text" id="installationNumber" name="installationNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="receiptNumber">Número de Recibo:</label>
+                        <input type="text" id="receiptNumber" name="receiptNumber" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="installationAmount">Monto:</label>
+                        <input type="number" id="installationAmount" name="installationAmount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="installationDate">Fecha:</label>
+                        <input type="date" id="installationDate" name="installationDate" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-plus"></i> Registrar Pago de Instalación
+                </button>
+            </form>
+
+            <!-- Mensualidades -->
+            <div class="workflow-step">
+                <h4>Mensualidades</h4>
+                <p>Registro de ingresos por servicios mensuales</p>
+            </div>
+
+            <form id="monthlyForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="clientBillingNumber">Número de Facturación del Cliente:</label>
+                        <input type="text" id="clientBillingNumber" name="clientBillingNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invoiceNumber">Número de Factura:</label>
+                        <input type="text" id="invoiceNumber" name="invoiceNumber" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="invoiceRegistrationNumber">Número de Registro de Factura:</label>
+                        <input type="text" id="invoiceRegistrationNumber" name="invoiceRegistrationNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="monthlyAmount">Monto:</label>
+                        <input type="number" id="monthlyAmount" name="monthlyAmount" step="0.01" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-plus"></i> Registrar Mensualidad
+                </button>
+            </form>
+        </div>
+
+        <!-- Sección: Gastos -->
+        <div id="expenses" class="section">
+            <h2><i class="fas fa-arrow-down"></i> Gestión de Gastos</h2>
+            
+            <!-- Resumen de Gastos -->
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <h3>Compra de Equipos</h3>
+                    <div class="amount" id="equipmentTotal">$0</div>
+                    <div class="label">Total del período</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Nóminas</h3>
+                    <div class="amount" id="payrollTotal">$0</div>
+                    <div class="label">Total del período</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Gastos Operativos</h3>
+                    <div class="amount" id="operationalTotal">$0</div>
+                    <div class="label">Total del período</div>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Gastos</h3>
+                    <div class="amount" id="totalExpenses">$0</div>
+                    <div class="label">Suma total</div>
+                </div>
+            </div>
+
+            <!-- Compra de Equipos -->
+            <div class="workflow-step">
+                <h4>Compra de Equipos</h4>
+                <p>Registro de gastos por adquisición de equipos</p>
+            </div>
+
+            <form id="equipmentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="purchaseNumber">Número de la Compra:</label>
+                        <input type="text" id="purchaseNumber" name="purchaseNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="equipmentQuantity">Cantidad de Equipos:</label>
+                        <input type="number" id="equipmentQuantity" name="equipmentQuantity" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="equipmentAmount">Monto Total:</label>
+                        <input type="number" id="equipmentAmount" name="equipmentAmount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="equipmentPayment">Pago y Registro de Equipos:</label>
+                        <select id="equipmentPayment" name="equipmentPayment" required>
+                            <option value="">Seleccionar estado</option>
+                            <option value="pagado">Pagado</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="parcial">Pago Parcial</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-plus"></i> Registrar Compra de Equipos
+                </button>
+            </form>
+
+            <!-- Nóminas -->
+            <div class="workflow-step">
+                <h4>Nóminas</h4>
+                <p>Gestión de pagos a empleados</p>
+            </div>
+
+            <form id="payrollForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="employeeDataRecord">Registro de Datos del Empleado:</label>
+                        <input type="text" id="employeeDataRecord" name="employeeDataRecord" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hoursWorked">Número de Horas Trabajadas:</label>
+                        <input type="number" id="hoursWorked" name="hoursWorked" step="0.1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="payrollAmount">Monto de Nómina:</label>
+                        <input type="number" id="payrollAmount" name="payrollAmount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="payrollStatus">Estado de Nómina:</label>
+                        <select id="payrollStatus" name="payrollStatus" required>
+                            <option value="">Seleccionar estado</option>
+                            <option value="procesada">Procesada</option>
+                            <option value="pendiente">Pendiente</option>
+                            <option value="pagada">Pagada</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-plus"></i> Registrar Nómina
+                </button>
+            </form>
+
+            <!-- Gastos Operativos -->
+            <div class="workflow-step">
+                <h4>Gastos Operativos</h4>
+                <p>Registro de gastos operativos diversos</p>
+            </div>
+
+            <form id="operationalForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="operationalType">Tipo de Gasto:</label>
+                        <select id="operationalType" name="operationalType" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="cableado">Cableado</option>
+                            <option value="combustible">Combustible</option>
+                            <option value="mantenimiento">Mantenimiento</option>
+                            <option value="servicios">Servicios</option>
+                            <option value="otros">Otros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="operationalAmount">Monto:</label>
+                        <input type="number" id="operationalAmount" name="operationalAmount" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="operationalDescription">Descripción:</label>
+                    <textarea id="operationalDescription" name="operationalDescription" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-plus"></i> Registrar Gasto Operativo
+                </button>
+            </form>
+        </div>
+
+        <!-- Sección: Reportes -->
+        <div id="reports" class="section">
+            <h2><i class="fas fa-chart-bar"></i> Generación de Reportes Financieros</h2>
+            
+            <div class="workflow-step">
+                <h4>Generar Reportes Financieros</h4>
+                <p>Creación de reportes basados en datos contables registrados</p>
+            </div>
+
+            <form id="reportForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reportType">Tipo de Reporte:</label>
+                        <select id="reportType" name="reportType" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="ingresos">Reporte de Ingresos</option>
+                            <option value="gastos">Reporte de Gastos</option>
+                            <option value="balance">Balance General</option>
+                            <option value="flujo">Flujo de Caja</option>
+                            <option value="completo">Reporte Completo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reportPeriod">Período:</label>
+                        <select id="reportPeriod" name="reportPeriod" required>
+                            <option value="">Seleccionar período</option>
+                            <option value="mensual">Mensual</option>
+                            <option value="trimestral">Trimestral</option>
+                            <option value="anual">Anual</option>
+                            <option value="personalizado">Personalizado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row" id="customPeriod" style="display: none;">
+                    <div class="form-group">
+                        <label for="startDate">Fecha Inicio:</label>
+                        <input type="date" id="startDate" name="startDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="endDate">Fecha Fin:</label>
+                        <input type="date" id="endDate" name="endDate">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-file-pdf"></i> Generar Reporte
+                </button>
+            </form>
+
+            <!-- Área de Visualización de Reportes -->
+            <div id="reportDisplay" style="display: none;">
+                <h3>Reporte Generado</h3>
+                <div id="reportContent"></div>
+            </div>
+        </div>
+
+        <!-- Sección: Cierres Contables -->
+        <div id="closing" class="section">
+            <h2><i class="fas fa-lock"></i> Cierres Contables y Declaraciones</h2>
+            
+            <div class="workflow-step">
+                <h4>Cierres Contables</h4>
+                <p>Proceso de cierre contable del período</p>
+            </div>
+
+            <form id="closingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="closingPeriod">Período a Cerrar:</label>
+                        <select id="closingPeriod" name="closingPeriod" required>
+                            <option value="">Seleccionar período</option>
+                            <option value="enero">Enero</option>
+                            <option value="febrero">Febrero</option>
+                            <option value="marzo">Marzo</option>
+                            <option value="abril">Abril</option>
+                            <option value="mayo">Mayo</option>
+                            <option value="junio">Junio</option>
+                            <option value="julio">Julio</option>
+                            <option value="agosto">Agosto</option>
+                            <option value="septiembre">Septiembre</option>
+                            <option value="octubre">Octubre</option>
+                            <option value="noviembre">Noviembre</option>
+                            <option value="diciembre">Diciembre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="closingYear">Año:</label>
+                        <input type="number" id="closingYear" name="closingYear" min="2020" max="2030" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-lock"></i> Realizar Cierre Contable
+                </button>
+            </form>
+
+            <div class="workflow-step">
+                <h4>Presentar Declaración de Renta</h4>
+                <p>Gestión de declaraciones fiscales</p>
+            </div>
+
+            <form id="taxForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="declarationNumber">Número de la Declaración:</label>
+                        <input type="text" id="declarationNumber" name="declarationNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taxYear">Año Fiscal:</label>
+                        <input type="number" id="taxYear" name="taxYear" min="2020" max="2030" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-file-alt"></i> Presentar Declaración
+                </button>
+            </form>
+
+            <div class="workflow-step">
+                <h4>Elaborar Estado Financiero Anual</h4>
+                <p>Preparación de estados financieros anuales</p>
+            </div>
+
+            <form id="financialStatementForm">
+                <div class="form-group">
+                    <label for="businessAssets">Activos Empresariales:</label>
+                    <textarea id="businessAssets" name="businessAssets" rows="5" placeholder="Detalle de activos empresariales..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-chart-line"></i> Elaborar Estado Financiero
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../controllers/script.js"></script>
+    <script src="../controllers/contador.controller.js"></script>
+</body>
+</html>

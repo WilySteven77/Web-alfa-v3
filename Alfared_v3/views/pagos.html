@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pagos - AlfaRed</title>
+    <link rel="icon" href="../assets/imagesN/Logo.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="index_principal.html" class="logo">AlfaRed<span> Pagos</span></a>
+      <nav class="navbar">
+        <a href="index_principal.html">Inicio</a>
+      </nav>
+      <div class="icons"></div>
+    </header>
+
+    <!-- Encabezado y contenido con contenedor central -->
+    <section style="padding-top:3rem;">
+      <div class="container-narrow">
+        <div class="card">
+          <div class="card-body">
+            <h1 class="heading" style="margin-bottom:1.5rem;">Mi factura</h1>
+            <p class="muted" style="font-size:1.5rem;">Consulta y paga tus facturas en línea.</p>
+          </div>
+        </div>
+        <div class="spacer-md"></div>
+        <div class="card">
+          <div class="card-body">
+            <h3>Consulta tu factura</h3>
+            <p class="muted" style="font-size:1.4rem; line-height:2; padding:1rem 0;">Ingresa tu ID de usuario para buscar tus facturas. Si tienes facturas pendientes, podrás pagarlas con Mercado Pago.</p>
+            <form id="invoiceSearchForm">
+              <div class="form-row" style="display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:1rem;">
+                <div>
+                  <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">ID Usuario</label>
+                  <input type="number" id="searchCustomerId" class="box" placeholder="Ej: 101" required />
+                </div>
+              </div>
+              <div style="margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap;">
+                <button type="submit" class="btn">Buscar</button>
+              </div>
+            </form>
+            <div id="invoiceResult" style="margin-top:1rem; font-size:1.4rem;" class="muted"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="../controllers/config.js"></script>
+    <script src="../controllers/ui/messages.controller.js"></script>
+    <script src="../controllers/pagos.controller.js"></script>
+  </body>
+</html>
+
+

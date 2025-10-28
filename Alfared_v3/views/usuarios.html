@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Usuarios - AlfaRed</title>
+    <link rel="icon" href="../assets/imagesN/Logo.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="https://unpkg.com/swiper@7/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="index_principal.html" class="logo">AlfaRed<span> Usuarios</span></a>
+      <nav class="navbar">
+        <a href="index_principal.html">Inicio</a>
+      </nav>
+      <div class="icons"></div>
+    </header>
+
+    <!-- Sección de Pagos -->
+    <section class="home" style="padding-top:3rem;">
+      <div class="test-section" style="background:var(--white); border:var(--border); box-shadow: var(--box-shadow); padding:2rem;">
+        <h1 class="heading" style="margin-bottom:1.5rem;">Mi factura</h1>
+        <p style="font-size:1.5rem; color: var(--light-color);">Consulte y pague su factura de Internet.</p>
+      </div>
+    </section>
+
+    <section class="billing" style="padding-top:2rem;">
+      <div class="row" style="display:flex; align-items:flex-start; gap:3rem; flex-wrap:wrap;">
+        <!-- Columna izquierda: Buscar factura y detalles -->
+        <div class="content" style="flex:1 1 41rem;">
+          <h3>Descargue y consulte su factura</h3>
+          <p style="font-size:1.4rem; color: var(--light-color); line-height:2; padding:1rem 0;">
+            Ingrese su ID de cliente o número de contrato para buscar su factura.
+          </p>
+          <form id="invoiceSearchForm" style="background:var(--white); padding:2rem; border: var(--border); box-shadow: var(--box-shadow);">
+            <div class="form-row" style="display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem;">
+              <div>
+                <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">ID Cliente</label>
+                <input type="number" id="searchCustomerId" class="box" placeholder="Ej: 101" required />
+              </div>
+              <div>
+                <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">N° Contrato (opcional)</label>
+                <input type="text" id="searchContract" class="box" placeholder="Ej: CN-2025-0001" />
+              </div>
+            </div>
+            <div style="margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap;">
+              <button type="submit" class="btn">Buscar</button>
+              <button type="button" id="invoiceDownloadBtn" class="btn">Descargar factura</button>
+            </div>
+          </form>
+          <div id="invoiceResult" style="margin-top:1rem; font-size:1.4rem; color:var(--light-color);"></div>
+        </div>
+
+        <!-- Columna derecha: Pago e historial -->
+        <div class="content" style="flex:1 1 41rem;">
+          <h3>Pagar tu factura</h3>
+          <p style="font-size:1.4rem; color: var(--light-color); line-height:2; padding:1rem 0;">
+            Debes iniciar sesión para continuar con el pago.
+          </p>
+          <form id="paymentForm" class="payment-form" style="background:var(--white); padding:2rem; border: var(--border); box-shadow: var(--box-shadow);">
+            <div class="form-row" style="display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem;">
+              <div>
+                <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">ID Cliente</label>
+                <input type="number" id="payCustomerId" class="box" placeholder="Ej: 101" required />
+              </div>
+              <div>
+                <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">Monto (COP)</label>
+                <input type="number" id="payAmount" class="box" min="1" placeholder="Ej: 650" required />
+              </div>
+              <div>
+                <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">Método</label>
+                <select id="payMethod" class="box" required>
+                  <option value="">Selecciona método</option>
+                  <option value="tarjeta_credito">Tarjeta Crédito</option>
+                  <option value="tarjeta_debito">Tarjeta Débito</option>
+                  <option value="paypal">PayPal</option>
+                  <option value="transferencia">Transferencia</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:1rem;">
+              <button type="submit" class="btn">Pagar ahora</button>
+            </div>
+          </form>
+
+          <h3 style="margin-top:2rem;">Historial de pagos</h3>
+          <form id="historyForm" class="payment-form" style="background:var(--white); padding:2rem; border: var(--border); box-shadow: var(--box-shadow);">
+            <div class="form-row" style="display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem;">
+              <div>
+                <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">ID Cliente</label>
+                <input type="number" id="historyCustomerId" class="box" placeholder="Ej: 101" required />
+              </div>
+            </div>
+            <div style="margin-top:1rem;">
+              <button type="submit" class="btn">Consultar</button>
+            </div>
+            <div id="historyResult" style="margin-top:1rem; font-size:1.4rem; color:var(--light-color);"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de PQRS -->
+    <section class="pqrs" style="padding-top:3rem;">
+      <h1 class="heading">PQRS</h1>
+      <div class="row" style="display:flex; align-items:flex-start; gap:3rem; flex-wrap:wrap;">
+        <div class="content" style="flex:1 1 41rem;">
+          <h3>Preguntas, Quejas, Reclamos y Sugerencias</h3>
+          <p style="font-size:1.5rem; color: var(--light-color); line-height:2; padding:1rem 0;">
+            Déjanos tu solicitud. Te contactaremos con la respuesta y seguimiento.
+          </p>
+          <form id="pqrsForm" class="pqrs-form" style="background:var(--white); padding:2rem; border: var(--border); box-shadow: var(--box-shadow);">
+            <div class="form-row" style="display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem;">
+              <div>
+                <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">Nombre completo</label>
+                <input type="text" id="pqrsName" class="box" placeholder="Tu nombre" required />
+              </div>
+              <div>
+                <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">Correo</label>
+                <input type="email" id="pqrsEmail" class="box" placeholder="tu@correo.com" required />
+              </div>
+              <div>
+                <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">Celular</label>
+                <input type="tel" id="pqrsPhone" class="box" placeholder="300 000 0000" />
+              </div>
+              <div>
+                <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">Tipo</label>
+                <select id="pqrsType" class="box" required>
+                  <option value="">Selecciona tipo</option>
+                  <option value="pregunta">Pregunta</option>
+                  <option value="queja">Queja</option>
+                  <option value="reclamo">Reclamo</option>
+                  <option value="sugerencia">Sugerencia</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:1rem;">
+              <label style="font-size:1.4rem; display:block; margin-bottom:.5rem;">Mensaje</label>
+              <textarea id="pqrsMessage" class="box" rows="6" placeholder="Cuéntanos los detalles" required></textarea>
+            </div>
+            <div style="margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap;">
+              <button type="submit" class="btn">Enviar PQRS</button>
+              <button type="button" id="pqrsClear" class="btn">Limpiar</button>
+            </div>
+            <div id="pqrsResult" style="margin-top:1rem; font-size:1.4rem; color:var(--light-color);"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="../models/factory_pattern.js"></script>
+    <script src="../models/observer_pattern.js"></script>
+    <script src="../models/proxy_pattern.js"></script>
+    <script src="../controllers/ui/messages.controller.js"></script>
+    <script src="../controllers/notifications.controller.js"></script>
+    <script src="../controllers/system.controller.js"></script>
+    <script src="../controllers/billing.controller.js"></script>
+    <script src="../controllers/pqrs.controller.js"></script>
+  </body>
+</html>

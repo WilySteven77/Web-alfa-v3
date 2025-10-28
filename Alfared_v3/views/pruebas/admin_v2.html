@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - AlfaRed</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap");
+
+        :root {
+            --yellow: #3137fd;
+            --black: #111;
+            --white: #ffffff;
+            --light-color: #666;
+            --light-bg: #eee;
+            --box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+            --border: 0.1rem solid rgba(0, 0, 0, 0.3);
+            --success: #4CAF50;
+            --error: #f44336;
+            --warning: #ff9800;
+        }
+
+        * {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            border: none;
+            text-decoration: none;
+        }
+
+        html {
+            font-size: 62.5%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            scroll-padding-top: 7rem;
+        }
+
+        html::-webkit-scrollbar {
+            width: 1rem;
+        }
+
+        html::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        html::-webkit-scrollbar-thumb {
+            background: var(--yellow);
+        }
+
+        body {
+            background: var(--light-bg);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .admin-header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            box-shadow: var(--box-shadow);
+            padding: 1.5rem 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            background: var(--white);
+            border-bottom: var(--border);
+        }
+
+        .admin-header .logo {
+            font-size: 2.5rem;
+            color: var(--black);
+            text-transform: capitalize;
+        }
+
+        .admin-header .logo span {
+            color: var(--yellow);
+        }
+
+        .admin-header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .admin-header .user-welcome {
+            font-size: 1.6rem;
+            color: var(--light-color);
+        }
+
+        .admin-header .logout-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--black);
+            color: var(--white);
+            cursor: pointer;
+            font-size: 1.4rem;
+            text-transform: capitalize;
+            transition: 0.2s linear;
+            border-radius: 0.5rem;
+        }
+
+        .admin-header .logout-btn:hover {
+            background: var(--yellow);
+            color: var(--black);
+        }
+
+        /* Main content */
+        .admin-main {
+            padding: 5rem 10%;
+        }
+
+        .heading {
+            margin-bottom: 3rem;
+            font-size: 3rem;
+            color: var(--black);
+            text-transform: capitalize;
+            padding-left: 1rem;
+            border-left: 1rem solid var(--yellow);
+        }
+
+        /* Stats cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--white);
+            box-shadow: var(--box-shadow);
+            border: var(--border);
+            transition: 0.2s linear;
+            cursor: pointer;
+            border-radius: 1rem;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-0.5rem);
+        }
+
+        .stat-card .icon {
+            height: 7rem;
+            width: 7rem;
+            line-height: 7rem;
+            font-size: 3rem;
+            background: var(--yellow);
+            color: var(--white);
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+        }
+
+        .stat-card h3 {
+            font-size: 4rem;
+            color: var(--black);
+            text-transform: capitalize;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card p {
+            font-size: 1.5rem;
+            color: var(--light-color);
+            line-height: 2;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 3rem;
+            border-radius: 1rem;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--box-shadow);
+        }
+
+        .close {
+            color: var(--light-color);
+            float: right;
+            font-size: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--black);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.4rem;
+            border: var(--border);
+            border-radius: 0.5rem;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--yellow);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 2rem;
+            font-size: 1.4rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            text-transform: capitalize;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--yellow);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #2429d6;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-success:hover {
+            background: #45a049;
+        }
+
+        .btn-danger {
+            background: var(--error);
+            color: var(--white);
+        }
+
+        .btn-danger:hover {
+            background: #da190b;
+        }
+
+        /* Tables */
+        .table-container {
+            background: var(--white);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th,
+        .table td {
+            padding: 1.5rem;
+            text-align: left;
+            font-size: 1.4rem;
+            border-bottom: 0.1rem solid var(--light-bg);
+        }
+
+        .table th {
+            background: var(--light-bg);
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .table tr:hover {
+            background: rgba(49, 55, 253, 0.05);
+        }
+
+        /* Action buttons in tables */
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btns .btn {
+            padding: 0.5rem 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            padding: 1.5rem 2rem;
+            border-radius: 0.5rem;
+            color: var(--white);
+            font-size: 1.4rem;
+            z-index: 3000;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--success);
+        }
+
+        .notification.error {
+            background: var(--error);
+        }
+
+        .notification.warning {
+            background: var(--warning);
+        }
+
+        /* Dashboard sections */
+        .dashboard-section {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 1rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-section h3 {
+            font-size: 2rem;
+            color: var(--black);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 0.2rem solid var(--light-bg);
+        }
+
+        /* Quick actions grid */
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .quick-action-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--box-shadow);
+            text-align: center;
+            transition: 0.3s ease;
+            cursor: pointer;
+            border: 0.2rem solid transparent;
+        }
+
+        .quick-action-card:hover {
+            transform: translateY(-0.3rem);
+            border-color: var(--yellow);
+        }
+
+        .quick-action-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .quick-action-card h4 {
+            font-size: 1.6rem;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-action-card p {
+            font-size: 1.2rem;
+            color: var(--light-color);
+        }
+
+        /* Media queries */
+        @media (max-width: 1200px) {
+            .admin-header {
+                padding: 1.5rem 2rem;
+            }
+            .admin-main {
+                padding: 3rem 5%;
+            }
+        }
+
+        @media (max-width: 991px) {
+            html {
+                font-size: 55%;
+            }
+            .admin-main {
+                padding: 3rem 2rem;
+            }
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+            }
+            .modal-content {
+                width: 95%;
+                margin: 2% auto;
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 450px) {
+            html {
+                font-size: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="logo">
+            alfa<span>red</span> admin
+        </div>
+        <div class="user-info">
+            <div class="user-welcome" id="admin-welcome">Bienvenido, Administrador</div>
+            <button class="logout-btn" onclick="logout()">cerrar sesión</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Dashboard Stats -->
+        <h2 class="heading">panel de control</h2>
+        
+        <div class="stats-container">
+            <div class="stat-card" onclick="openUserManager()">
+                <div class="icon">👥</div>
+                <h3 id="total-users">0</h3>
+                <p>usuarios totales</p>
+            </div>
+            
+            <div class="stat-card" onclick="openPaymentHistory()">
+                <div class="icon">💳</div>
+                <h3 id="total-payments">0</h3>
+                <p>pagos procesados</p>
+            </div>
+            
+            <div class="stat-card" onclick="openInvoiceManager()">
+                <div class="icon">📄</div>
+                <h3 id="total-invoices">0</h3>
+                <p>facturas generadas</p>
+            </div>
+            
+            <div class="stat-card" onclick="openSystemMonitor()">
+                <div class="icon">⚙️</div>
+                <h3 id="system-status">ACTIVO</h3>
+                <p>estado del sistema</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="dashboard-section">
+            <h3>Acciones Rápidas</h3>
+            <div class="quick-actions-grid">
+                <div class="quick-action-card" onclick="openCreateUserForm()">
+                    <div class="icon">👤</div>
+                    <h4>Crear Usuario</h4>
+                    <p>Nuevo usuario en el sistema</p>
+                </div>
+                
+                <div class="quick-action-card" onclick="openCreateInvoiceForm()">
+                    <div class="icon">📋</div>
+                    <h4>Nueva Factura</h4>
+                    <p>Generar factura para cliente</p>
+                </div>
+                
+                <div class="quick-action-card" onclick="openPaymentProcessor()">
+                    <div class="icon">💰</div>
+                    <h4>Procesar Pago</h4>
+                    <p>Procesar pago de cliente</p>
+                </div>
+                
+                <div class="quick-action-card" onclick="openSystemBackup()">
+                    <div class="icon">💾</div>
+                    <h4>Backup Sistema</h4>
+                    <p>Respaldar datos del sistema</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="dashboard-section">
+            <h3>Actividad Reciente</h3>
+            <div id="recent-activity">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para Gestión de Usuarios -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('userModal')">&times;</span>
+            <h2>Gestión de Usuarios</h2>
+            
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Tipo</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <!-- Se llenará dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Crear Usuario -->
+    <div id="createUserModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('createUserModal')">&times;</span>
+            <h2>Crear Nuevo Usuario</h2>
+            
+            <form id="createUserForm">
+                <div class="form-group">
+                    <label for="userName">Nombre Completo</label>
+                    <input type="text" id="userName" name="nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userEmail">Email</label>
+                    <input type="email" id="userEmail" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="userType">Tipo de Usuario</label>
+                    <select id="userType" name="tipo" required>
+                        <option value="">Seleccionar tipo</option>
+                        <option value="cliente">Cliente</option>
+                        <option value="tecnico">Técnico</option>
+                        <option value="contador">Contador</option>
+                        <option value="administrador">Administrador</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="planGroup" style="display: none;">
+                    <label for="userPlan">Plan (Solo clientes)</label>
+                    <select id="userPlan" name="plan">
+                        <option value="basico">Básico</option>
+                        <option value="premium">Premium</option>
+                        <option value="ultimate">Ultimate</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="especialidadGroup" style="display: none;">
+                    <label for="userEspecialidad">Especialidad (Solo técnicos)</label>
+                    <input type="text" id="userEspecialidad" name="especialidad" placeholder="Ej: Redes, Hardware, Software">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Crear Usuario</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Crear Factura -->
+    <div id="createInvoiceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('createInvoiceModal')">&times;</span>
+            <h2>Generar Nueva Factura</h2>
+            
+            <form id="createInvoiceForm">
+                <div class="form-group">
+                    <label for="clientSelect">Cliente</label>
+                    <select id="clientSelect" name="clienteId" required>
+                        <option value="">Seleccionar cliente</option>
+                        <!-- Se llenará dinámicamente con clientes disponibles -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="invoiceServices">Servicios</label>
+                    <textarea id="invoiceServices" name="servicios" rows="3" placeholder="Ej: Internet Premium, Soporte Técnico, Instalación" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="invoiceAmount">Monto Total</label>
+                    <input type="number" id="invoiceAmount" name="monto" min="1" step="0.01" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Generar Factura</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Procesar Pago -->
+    <div id="processPaymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('processPaymentModal')">&times;</span>
+            <h2>Procesar Pago</h2>
+            
+            <form id="processPaymentForm">
+                <div class="form-group">
+                    <label for="paymentClient">Cliente</label>
+                    <select id="paymentClient" name="clienteId" required>
+                        <option value="">Seleccionar cliente</option>
+                        <!-- Se llenará dinámicamente con clientes disponibles -->
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentAmount">Monto</label>
+                    <input type="number" id="paymentAmount" name="monto" min="1" max="10000" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="paymentMethod">Método de Pago</label>
+                    <select id="paymentMethod" name="metodoPago" required>
+                        <option value="">Seleccionar método</option>
+                        <option value="tarjeta_credito">Tarjeta de Crédito</option>
+                        <option value="tarjeta_debito">Tarjeta de Débito</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="transferencia">Transferencia Bancaria</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Procesar Pago</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Historial de Pagos -->
+    <div id="paymentHistoryModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('paymentHistoryModal')">&times;</span>
+            <h2>Historial de Pagos</h2>
+            
+            <div class="table-container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID Transacción</th>
+                            <th>Cliente</th>
+                            <th>Monto</th>
+                            <th>Método</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payments-table-body">
+                        <!-- Se llenará dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Incluir el sistema AlfaRed completo
+        class UserFactory {
+            static createUser(userType, userData) {
+                switch (userType.toLowerCase()) {
+                    case 'cliente':
+                        return new Cliente(userData);
+                    case 'tecnico':
+                        return new Tecnico(userData);
+                    case 'contador':
+                        return new Contador(userData);
+                    case 'administrador':
+                        return new Administrador(userData);
+                    default:
+                        throw new Error(`Tipo de usuario no válido: ${userType}`);
+                }
+            }
+        }
+
+        class Usuario {
+            constructor(userData) {
+                this.id = userData.id;
+                this.nombre = userData.nombre;
+                this.email = userData.email;
+                this.tipo = userData.tipo;
+                this.fechaCreacion = new Date();
+                this.activo = true;
+            }
+
+            login() {
+                return `${this.nombre} ha iniciado sesión como ${this.tipo}`;
+            }
+
+            logout() {
+                return `${this.nombre} ha cerrado sesión`;
+            }
+        }
+
+        class Cliente extends Usuario {
+            constructor(userData) {
+                super(userData);
+                this.plan = userData.plan || 'basico';
+                this.facturas = [];
+            }
+
+            consultarFacturas() {
+                return this.facturas;
+            }
+
+            consultarPlanes() {
+                return ['basico', 'premium', 'ultimate'];
+            }
+
+            realizarPago(monto) {
+                return { success: true, transactionId: Date.now(), monto };
+            }
+        }
+
+        class Tecnico extends Usuario {
+            constructor(userData) {
+                super(userData);
+                this.especialidad = userData.especialidad || 'general';
+                this.ordenes = [];
+            }
+
+            registrarMantenimiento(orden) {
+                this.ordenes.push(orden);
+                return orden;
+            }
+
+            actualizarEstadoOrden(ordenId, nuevoEstado) {
+                const orden = this.ordenes.find(o => o.id === ordenId);
+                if (orden) {
+                    orden.estado = nuevoEstado;
+                    NotificationCenter.notify('orden_actualizada', { ordenId, nuevoEstado, tecnico: this.nombre });
+                }
+                return orden;
+            }
+        }
+
+        class Contador extends Usuario {
+            constructor(userData) {
+                super(userData);
+                this.departamento = 'contabilidad';
+            }
+
+            generarFactura(clienteId, servicios, monto) {
+                const factura = {
+                    id: `FAC-${Date.now()}`,
+                    clienteId,
+                    servicios: Array.isArray(servicios) ? servicios : servicios.split(',').map(s => s.trim()),
+                    monto: parseFloat(monto),
+                    fecha: new Date(),
+                    estado: 'pendiente',
+                    generadaPor: this.nombre
+                };
+                
+                NotificationCenter.notify('nueva_factura', factura);
+                return factura;
+            }
+        }
+
+        class Administrador extends Usuario {
+            constructor(userData) {
+                super(userData);
+                this.permisos = ['all'];
+            }
+
+            supervisarSistema() {
+                return `Administrador ${this.nombre} supervisando el sistema`;
+            }
+
+            gestionarUsuarios() {
+                return `Administrador ${this.nombre} gestionando usuarios`;
+            }
+        }
+
+        class SistemaPagosReal {
+            procesarPago(usuario, monto, metodoPago) {
+                return {
+                    success: true,
+                    transactionId: `TXN-${Date.now()}`,
+                    monto: parseFloat(monto),
+                    fecha: new Date(),
+                    metodoPago,
+                    usuario: usuario.nombre,
+                    usuarioId: usuario.id
+                };
+            }
+
+            consultarHistorialPagos(usuarioId) {
+                return alfaredSystem.historialPagos.filter(pago => pago.usuarioId === usuarioId);
+            }
+        }
+
+        class ProxyPagos {
+            constructor() {
+                this.sistemaPagosReal = new SistemaPagosReal();
+                this.intentosFallidos = new Map();
+            }
+
+            validarCredenciales(usuario) {
+                return usuario && usuario.id && usuario.email && usuario.tipo;
+            }
+
+            validarPermisos(usuario) {
+                return usuario.tipo === 'cliente';
+            }
+
+            registrarOperacion(usuario, operacion, resultado) {
+                if (!resultado) {
+                    const intentos = this.intentosFallidos.get(usuario.id) || 0;
+                    this.intentosFallidos.set(usuario.id, intentos + 1);
+                    
+                    if (intentos >= 2) {
+                        return false;
+                    }
+                } else {
+                    this.intentosFallidos.delete(usuario.id);
+                }
+                return true;
+            }
+
+            procesarPago(usuario, monto, metodoPago) {
+                if (!this.validarCredenciales(usuario)) {
+                    this.registrarOperacion(usuario, 'pago', false);
+                    throw new Error('Credenciales inválidas');
+                }
+
+                if (!this.validarPermisos(usuario)) {
+                    this.registrarOperacion(usuario, 'pago', false);
+                    throw new Error('No tiene permisos para realizar pagos');
+                }
+
+                if (monto <= 0 || monto > 10000) {
+                    this.registrarOperacion(usuario, 'pago', false);
+                    throw new Error('Monto inválido (debe ser entre $1 y $10,000)');
+                }
+
+                try {
+                    const resultado = this.sistemaPagosReal.procesarPago(usuario, monto, metodoPago);
+                    this.registrarOperacion(usuario, 'pago', true);
+                    return resultado;
+                } catch (error) {
+                    this.registrarOperacion(usuario, 'pago', false);
+                    throw error;
+                }
+            }
+
+            consultarHistorialPagos(usuario) {
+                if (!this.validarCredenciales(usuario)) {
+                    throw new Error('Credenciales inválidas');
+                }
+
+                return this.sistemaPagosReal.consultarHistorialPagos(usuario.id);
+            }
+        }
+
+        class NotificationCenter {
+            static observers = new Map();
+
+            static subscribe(event, observer) {
+                if (!this.observers.has(event)) {
+                    this.observers.set(event, []);
+                }
+                this.observers.get(event).push(observer);
+            }
+
+            static unsubscribe(event, observer) {
+                if (this.observers.has(event)) {
+                    const observers = this.observers.get(event);
+                    const index = observers.indexOf(observer);
+                    if (index > -1) {
+                        observers.splice(index, 1);
+                    }
+                }
+            }
+
+            static notify(event, data) {
+                if (this.observers.has(event)) {
+                    this.observers.get(event).forEach(observer => {
+                        observer.update(event, data);
+                    });
+                }
+                
+                // Agregar a actividad reciente
+                alfaredSystem.agregarActividad(event, data);
+            }
+        }
+
+        class EmailNotificationObserver {
+            constructor(name) {
+                this.name = name;
+            }
+
+            update(event, data) {
+                // Simular envío de email
+                switch (event) {
+                    case 'nueva_factura':
+                        console.log(`[EMAIL] Nueva factura #${data.id} por $${data.monto}`);
+                        break;
+                    case 'orden_actualizada':
+                        console.log(`[EMAIL] Orden #${data.ordenId} actualizada: ${data.nuevoEstado}`);
+                        break;
+                    case 'pago_procesado':
+                        console.log(`[EMAIL] Pago #${data.transactionId} por $${data.monto}`);
+                        break;
+                }
+            }
+        }
+
+        class WebNotificationObserver {
+            constructor(name) {
+                this.name = name;
+            }
+
+            update(event, data) {
+                // Mostrar notificación en la interfaz
+                switch (event) {
+                    case 'nueva_factura':
+                        showNotification(`Nueva factura generada: ${data.monto}`, 'success');
+                        break;
+                    case 'orden_actualizada':
+                        showNotification(`Orden #${data.ordenId} actualizada: ${data.nuevoEstado}`, 'success');
+                        break;
+                    case 'pago_procesado':
+                        showNotification(`Pago procesado exitosamente: ${data.monto}`, 'success');
+                        break;
+                }
+            }
+        }
+
+        // Sistema principal AlfaRed
+        class AlfaredSystem {
+            constructor() {
+                this.usuarios = new Map();
+                this.facturas = [];
+                this.historialPagos = [];
+                this.actividades = [];
+                this.proxyPagos = new ProxyPagos();
+                this.currentAdmin = null;
+                this.inicializarObservadores();
+                this.cargarDatosDePrueba();
+            }
+
+            inicializarObservadores() {
+                const emailObserver = new EmailNotificationObserver('EmailService');
+                const webObserver = new WebNotificationObserver('WebNotifications');
+
+                NotificationCenter.subscribe('nueva_factura', emailObserver);
+                NotificationCenter.subscribe('nueva_factura', webObserver);
+                NotificationCenter.subscribe('orden_actualizada', emailObserver);
+                NotificationCenter.subscribe('orden_actualizada', webObserver);
+                NotificationCenter.subscribe('pago_procesado', emailObserver);
+                NotificationCenter.subscribe('pago_procesado', webObserver);
+            }
+
+            cargarDatosDePrueba() {
+                // Crear administrador por defecto
+                this.currentAdmin = this.registrarUsuario('administrador', {
+                    id: 1,
+                    nombre: 'Administrador Principal',
+                    email: 'admin@alfared.com',
+                    tipo: 'administrador'
+                });
+
+                // Crear usuarios de prueba
+                this.registrarUsuario('cliente', {
+                    id: 101,
+                    nombre: 'Juan Pérez',
+                    email: 'juan@email.com',
+                    tipo: 'cliente',
+                    plan: 'premium'
+                });
+
+                this.registrarUsuario('cliente', {
+                    id: 102,
+                    nombre: 'María García',
+                    email: 'maria@email.com',
+                    tipo: 'cliente',
+                    plan: 'basico'
+                });
+
+                this.registrarUsuario('tecnico', {
+                    id: 103,
+                    nombre: 'Carlos López',
+                    email: 'carlos@email.com',
+                    tipo: 'tecnico',
+                    especialidad: 'redes'
+                });
+
+                this.registrarUsuario('contador', {
+                    id: 104,
+                    nombre: 'Ana Rodríguez',
+                    email: 'ana@email.com',
+                    tipo: 'contador'
+                });
+
+                // Crear algunas facturas de prueba
+                const contador = this.usuarios.get(104);
+                const factura1 = contador.generarFactura(101, 'Internet Premium', 650);
+                const factura2 = contador.generarFactura(102, 'Internet Básico', 250);
+                this.facturas.push(factura1, factura2);
+
+                // Crear historial de pagos de prueba
+                this.historialPagos.push(
+                    {
+                        transactionId: 'TXN-1234567890',
+                        usuarioId: 101,
+                        usuario: 'Juan Pérez',
+                        monto: 650,
+                        metodoPago: 'tarjeta_credito',
+                        fecha: new Date(Date.now() - 86400000),
+                        success: true
+                    },
+                    {
+                        transactionId: 'TXN-0987654321',
+                        usuarioId: 102,
+                        usuario: 'María García',
+                        monto: 250,
+                        metodoPago: 'paypal',
+                        fecha: new Date(Date.now() - 172800000),
+                        success: true
+                    }
+                );
+            }
+
+            registrarUsuario(tipoUsuario, userData) {
+                try {
+                    const usuario = UserFactory.createUser(tipoUsuario, userData);
+                    this.usuarios.set(usuario.id, usuario);
+                    this.agregarActividad('usuario_creado', {
+                        usuario: usuario.nombre,
+                        tipo: usuario.tipo,
+                        fecha: new Date()
+                    });
+                    return usuario;
+                } catch (error) {
+                    throw error;
+                }
+            }
+
+            procesarPago(usuarioId, monto, metodoPago) {
+                const usuario = this.usuarios.get(usuarioId);
+                if (!usuario) {
+                    throw new Error('Usuario no encontrado');
+                }
+
+                try {
+                    const resultado = this.proxyPagos.procesarPago(usuario, monto, metodoPago);
+                    this.historialPagos.push(resultado);
+                    NotificationCenter.notify('pago_procesado', resultado);
+                    return resultado;
+                } catch (error) {
+                    throw error;
+                }
+            }
+
+            generarFactura(contadorId, clienteId, servicios, monto) {
+                const contador = this.usuarios.get(contadorId);
+                const cliente = this.usuarios.get(clienteId);
+                
+                if (!contador || contador.tipo !== 'contador') {
+                    throw new Error('Contador no válido');
+                }
+                
+                if (!cliente) {
+                    throw new Error('Cliente no encontrado');
+                }
+
+                const factura = contador.generarFactura(clienteId, servicios, monto);
+                this.facturas.push(factura);
+                return factura;
+            }
+
+            agregarActividad(tipo, data) {
+                const actividad = {
+                    id: Date.now(),
+                    tipo,
+                    data,
+                    timestamp: new Date()
+                };
+                
+                this.actividades.unshift(actividad);
+                
+                // Mantener solo las últimas 50 actividades
+                if (this.actividades.length > 50) {
+                    this.actividades = this.actividades.slice(0, 50);
+                }
+                
+                actualizarActividadReciente();
+            }
+
+            obtenerEstadisticas() {
+                return {
+                    totalUsuarios: this.usuarios.size,
+                    totalPagos: this.historialPagos.length,
+                    totalFacturas: this.facturas.length,
+                    montoTotalPagos: this.historialPagos.reduce((total, pago) => total + pago.monto, 0)
+                };
+            }
+        }
+
+        // Instancia global del sistema
+        let alfaredSystem = new AlfaredSystem();
+
+        // Funciones de la interfaz
+        function openUserManager() {
+            actualizarTablaUsuarios();
+            document.getElementById('userModal').style.display = 'block';
+        }
+
+        function openCreateUserForm() {
+            document.getElementById('createUserModal').style.display = 'block';
+        }
+
+        function openCreateInvoiceForm() {
+            actualizarSelectClientes();
+            document.getElementById('createInvoiceModal').style.display = 'block';
+        }
+
+        function openPaymentProcessor() {
+            actualizarSelectClientesPago();
+            document.getElementById('processPaymentModal').style.display = 'block';
+        }
+
+        function openPaymentHistory() {
+            actualizarTablaHistorialPagos();
+            document.getElementById('paymentHistoryModal').style.display = 'block';
+        }
+
+        function openInvoiceManager() {
+            showNotification('Gestor de facturas - Funcionalidad en desarrollo', 'warning');
+        }
+
+        function openSystemMonitor() {
+            showNotification('Monitor del sistema - Todo funcionando correctamente', 'success');
+        }
+
+        function openSystemBackup() {
+            if (confirm('¿Desea crear un backup completo del sistema?')) {
+                showNotification('Backup del sistema iniciado correctamente', 'success');
+                alfaredSystem.agregarActividad('backup_creado', {
+                    admin: alfaredSystem.currentAdmin.nombre,
+                    fecha: new Date()
+                });
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        function actualizarEstadisticas() {
+            const stats = alfaredSystem.obtenerEstadisticas();
+            
+            document.getElementById('total-users').textContent = stats.totalUsuarios;
+            document.getElementById('total-payments').textContent = stats.totalPagos;
+            document.getElementById('total-invoices').textContent = stats.totalFacturas;
+        }
+
+        function actualizarTablaUsuarios() {
+            const tbody = document.getElementById('users-table-body');
+            tbody.innerHTML = '';
+
+            alfaredSystem.usuarios.forEach(usuario => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${usuario.id}</td>
+                    <td>${usuario.nombre}</td>
+                    <td>${usuario.email}</td>
+                    <td><span style="background: var(--yellow); color: white; padding: 0.3rem 0.8rem; border-radius: 1rem; font-size: 1.2rem;">${usuario.tipo}</span></td>
+                    <td><span style="color: var(--success);">Activo</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn btn-primary" onclick="editUser(${usuario.id})">Editar</button>
+                            <button class="btn btn-danger" onclick="deleteUser(${usuario.id})">Eliminar</button>
+                        </div>
+                    </td>
+                `;
+            });
+        }
+
+        function actualizarSelectClientes() {
+            const select = document.getElementById('clientSelect');
+            select.innerHTML = '<option value="">Seleccionar cliente</option>';
+
+            alfaredSystem.usuarios.forEach(usuario => {
+                if (usuario.tipo === 'cliente') {
+                    const option = document.createElement('option');
+                    option.value = usuario.id;
+                    option.textContent = `${usuario.nombre} (${usuario.email})`;
+                    select.appendChild(option);
+                }
+            });
+        }
+
+        function actualizarSelectClientesPago() {
+            const select = document.getElementById('paymentClient');
+            select.innerHTML = '<option value="">Seleccionar cliente</option>';
+
+            alfaredSystem.usuarios.forEach(usuario => {
+                if (usuario.tipo === 'cliente') {
+                    const option = document.createElement('option');
+                    option.value = usuario.id;
+                    option.textContent = `${usuario.nombre} (${usuario.email})`;
+                    select.appendChild(option);
+                }
+            });
+        }
+
+        function actualizarTablaHistorialPagos() {
+            const tbody = document.getElementById('payments-table-body');
+            tbody.innerHTML = '';
+
+            alfaredSystem.historialPagos.forEach(pago => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${pago.transactionId}</td>
+                    <td>${pago.usuario}</td>
+                    <td>${pago.monto.toFixed(2)}</td>
+                    <td>${pago.metodoPago.replace('_', ' ')}</td>
+                    <td>${pago.fecha.toLocaleDateString()}</td>
+                    <td><span style="color: var(--success);">Completado</span></td>
+                `;
+            });
+        }
+
+        function actualizarActividadReciente() {
+            const container = document.getElementById('recent-activity');
+            container.innerHTML = '';
+
+            if (alfaredSystem.actividades.length === 0) {
+                container.innerHTML = '<p style="color: var(--light-color); font-size: 1.4rem;">No hay actividad reciente</p>';
+                return;
+            }
+
+            alfaredSystem.actividades.slice(0, 10).forEach(actividad => {
+                const div = document.createElement('div');
+                div.style.cssText = 'padding: 1.5rem 0; border-bottom: 0.1rem solid var(--light-bg); font-size: 1.4rem; color: var(--light-color);';
+                
+                let mensaje = '';
+                switch (actividad.tipo) {
+                    case 'usuario_creado':
+                        mensaje = `<strong>${actividad.data.usuario}</strong> fue registrado como ${actividad.data.tipo}`;
+                        break;
+                    case 'nueva_factura':
+                        mensaje = `Nueva factura generada por <strong>${actividad.data.monto}</strong> para cliente ${actividad.data.clienteId}`;
+                        break;
+                    case 'pago_procesado':
+                        mensaje = `Pago procesado: <strong>${actividad.data.monto}</strong> via ${actividad.data.metodoPago}`;
+                        break;
+                    case 'backup_creado':
+                        mensaje = `<strong>${actividad.data.admin}</strong> creó un backup del sistema`;
+                        break;
+                    default:
+                        mensaje = `Actividad: ${actividad.tipo}`;
+                }
+                
+                div.innerHTML = `
+                    ${mensaje}
+                    <div style="font-size: 1.2rem; color: var(--light-color); opacity: 0.7; margin-top: 0.5rem;">
+                        ${actividad.timestamp.toLocaleString()}
+                    </div>
+                `;
+                
+                container.appendChild(div);
+            });
+        }
+
+        function editUser(userId) {
+            const usuario = alfaredSystem.usuarios.get(userId);
+            showNotification(`Editando usuario: ${usuario.nombre}`, 'warning');
+        }
+
+        function deleteUser(userId) {
+            const usuario = alfaredSystem.usuarios.get(userId);
+            if (confirm(`¿Está seguro que desea eliminar al usuario ${usuario.nombre}?`)) {
+                alfaredSystem.usuarios.delete(userId);
+                alfaredSystem.agregarActividad('usuario_eliminado', {
+                    usuario: usuario.nombre,
+                    admin: alfaredSystem.currentAdmin.nombre,
+                    fecha: new Date()
+                });
+                actualizarTablaUsuarios();
+                actualizarEstadisticas();
+                showNotification(`Usuario ${usuario.nombre} eliminado correctamente`, 'success');
+            }
+        }
+
+        function logout() {
+            if (confirm('¿Está seguro que desea cerrar sesión?')) {
+                showNotification('Cerrando sesión...', 'success');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1500);
+            }
+        }
+
+        // Event Listeners para formularios
+        document.getElementById('createUserForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const userData = {
+                id: Date.now(), // Generar ID único
+                nombre: formData.get('nombre'),
+                email: formData.get('email'),
+                tipo: formData.get('tipo'),
+                plan: formData.get('plan'),
+                especialidad: formData.get('especialidad')
+            };
+
+            try {
+                alfaredSystem.registrarUsuario(userData.tipo, userData);
+                showNotification(`Usuario ${userData.nombre} creado exitosamente`, 'success');
+                closeModal('createUserModal');
+                e.target.reset();
+                actualizarEstadisticas();
+            } catch (error) {
+                showNotification(`Error: ${error.message}`, 'error');
+            }
+        });
+
+        document.getElementById('createInvoiceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const clienteId = parseInt(formData.get('clienteId'));
+            const servicios = formData.get('servicios');
+            const monto = parseFloat(formData.get('monto'));
+
+            try {
+                // Buscar un contador disponible
+                let contador = null;
+                alfaredSystem.usuarios.forEach(usuario => {
+                    if (usuario.tipo === 'contador' && !contador) {
+                        contador = usuario;
+                    }
+                });
+
+                if (!contador) {
+                    throw new Error('No hay contadores disponibles en el sistema');
+                }
+
+                const factura = alfaredSystem.generarFactura(contador.id, clienteId, servicios, monto);
+                showNotification(`Factura ${factura.id} generada exitosamente`, 'success');
+                closeModal('createInvoiceModal');
+                e.target.reset();
+                actualizarEstadisticas();
+            } catch (error) {
+                showNotification(`Error: ${error.message}`, 'error');
+            }
+        });
+
+        document.getElementById('processPaymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const clienteId = parseInt(formData.get('clienteId'));
+            const monto = parseFloat(formData.get('monto'));
+            const metodoPago = formData.get('metodoPago');
+
+            try {
+                const resultado = alfaredSystem.procesarPago(clienteId, monto, metodoPago);
+                showNotification(`Pago procesado: ${resultado.transactionId}`, 'success');
+                closeModal('processPaymentModal');
+                e.target.reset();
+                actualizarEstadisticas();
+            } catch (error) {
+                showNotification(`Error en pago: ${error.message}`, 'error');
+            }
+        });
+
+        // Mostrar campos condicionales en el formulario de usuario
+        document.getElementById('userType').addEventListener('change', function(e) {
+            const planGroup = document.getElementById('planGroup');
+            const especialidadGroup = document.getElementById('especialidadGroup');
+            
+            planGroup.style.display = e.target.value === 'cliente' ? 'block' : 'none';
+            especialidadGroup.style.display = e.target.value === 'tecnico' ? 'block' : 'none';
+        });
+
+        // Cerrar modales al hacer clic fuera
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        // Inicializar aplicación
+        document.addEventListener('DOMContentLoaded', function() {
+            actualizarEstadisticas();
+            actualizarActividadReciente();
+            
+            // Actualizar estadísticas cada 30 segundos
+            setInterval(() => {
+                actualizarEstadisticas();
+            }, 30000);
+            
+            console.log('Panel administrativo AlfaRed inicializado correctamente');
+        });
+    </script>
+</body>
+</html>
